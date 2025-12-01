@@ -1,0 +1,27 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-workflow
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - TZ=Asia/Jakarta
+      - N8N_PROTOCOL=http
+      - N8N_PATH=
+    volumes:
+      - ./n8n:/home/node/.n8n
+    depends_on:
+      - workflow
+
+  workflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: workflow
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
